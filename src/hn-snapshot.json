@@ -1,0 +1,331 @@
+{
+  "top": [
+    {
+      "id": 50681616,
+      "title": "I made a tiny live replica of SFO",
+      "url": "https://tinysfo.com/",
+      "points": 634,
+      "comments": 187,
+      "author": "eiiot",
+      "posted": "2026-11-28T20:19:37Z"
+    },
+    {
+      "id": 50667726,
+      "title": "bouncemarket – a live prediction market game for a bouncing ball",
+      "url": "https://bouncemarket.minhanhday.com/",
+      "points": 432,
+      "comments": 150,
+      "author": "mday404",
+      "posted": "2026-11-27T15:01:50Z"
+    },
+    {
+      "id": 50742379,
+      "title": "misa77 – Up to 3x faster decompression than zstd, with better ratios",
+      "url": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+      "points": 248,
+      "comments": 81,
+      "author": "nonadhocproblem",
+      "posted": "2026-12-03T08:07:51Z"
+    },
+    {
+      "id": 50713581,
+      "title": "A GUI for polishing the text your coding agent writes",
+      "url": "https://draftmux.raine.dev/",
+      "points": 233,
+      "comments": 102,
+      "author": "rane",
+      "posted": "2026-12-01T11:29:50Z"
+    },
+    {
+      "id": 50690132,
+      "title": "Learn Japanese kanji by understanding their parts",
+      "url": "https://p.migdal.pl/kanly/",
+      "points": 210,
+      "comments": 82,
+      "author": "stared",
+      "posted": "2026-11-29T17:34:59Z"
+    },
+    {
+      "id": 50704595,
+      "title": "Device, a free open-source DAW for Mac, Windows and Linux",
+      "url": "https://devicedaw.github.io/",
+      "points": 207,
+      "comments": 100,
+      "author": "devicedaw",
+      "posted": "2026-11-30T19:18:14Z"
+    },
+    {
+      "id": 50677091,
+      "title": "Luciole Mono – terminal font designed for legibility",
+      "url": "https://scriptor-pro.github.io/luciole-mono/",
+      "points": 190,
+      "comments": 76,
+      "author": "BaudouinVH",
+      "posted": "2026-11-28T12:50:15Z"
+    },
+    {
+      "id": 50669673,
+      "title": "DragDropMath – Learn math by feel",
+      "url": "https://dragdropmath.com/",
+      "points": 182,
+      "comments": 51,
+      "author": "ziofill",
+      "posted": "2026-11-27T17:56:28Z"
+    },
+    {
+      "id": 50735795,
+      "title": "Open-source guitar practice studio with stem extraction and NAM rigs",
+      "url": "https://guitarist.tools",
+      "points": 174,
+      "comments": 53,
+      "author": "mgechev",
+      "posted": "2026-12-02T20:40:38Z"
+    },
+    {
+      "id": 50706368,
+      "title": "ArchLang – floor plans as code, compiled to SVG/DXF/PDF",
+      "url": "https://playground.archlang.uk/",
+      "points": 171,
+      "comments": 54,
+      "author": "chanmeng",
+      "posted": "2026-11-30T21:08:14Z"
+    },
+    {
+      "id": 50730306,
+      "title": "Pryzmera – Fast PDF viewer fully rendering on the GPU",
+      "url": "https://pryzmera.com/",
+      "points": 160,
+      "comments": 69,
+      "author": "RedMindZ",
+      "posted": "2026-12-02T15:27:15Z"
+    },
+    {
+      "id": 50682132,
+      "title": "Archive95, an independent archive of the early web",
+      "url": "https://archive95.net/",
+      "points": 160,
+      "comments": 23,
+      "author": "WumboSpasm",
+      "posted": "2026-11-28T21:17:51Z"
+    },
+    {
+      "id": 50693207,
+      "title": "Gully Cricket",
+      "url": "https://varun.ca/gully-cricket/",
+      "points": 130,
+      "comments": 41,
+      "author": "winkerVSbecks",
+      "posted": "2026-11-29T22:49:09Z"
+    },
+    {
+      "id": 50678938,
+      "title": "Understanding FAT16 – an interactive filesystem explainer",
+      "url": "https://fat16.asciitweezers.com/",
+      "points": 127,
+      "comments": 23,
+      "author": "giant_fern",
+      "posted": "2026-11-28T16:00:01Z"
+    },
+    {
+      "id": 50746009,
+      "title": "Nixorium – NixOS fleet management, in daily use in my school's labs",
+      "url": "https://github.com/giovantenne/nixorium",
+      "points": 113,
+      "comments": 43,
+      "author": "zener79",
+      "posted": "2026-12-03T14:15:12Z"
+    },
+    {
+      "id": 50706875,
+      "title": "Simulating a 1975 dungeon board game to fix its class balance",
+      "url": "https://github.com/someben/dungeon-bang",
+      "points": 112,
+      "comments": 43,
+      "author": "someben",
+      "posted": "2026-11-30T21:42:26Z"
+    },
+    {
+      "id": 50730725,
+      "title": "Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC",
+      "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
+      "points": 102,
+      "comments": 19,
+      "author": "praveenperera",
+      "posted": "2026-12-02T15:51:19Z"
+    },
+    {
+      "id": 50667452,
+      "title": "I restored Palm's last device, and brought its OS to other platforms",
+      "url": "https://www.webosarchive.org/pivot/2026/11/27/the-story-so-far/",
+      "points": 93,
+      "comments": 30,
+      "author": "codepoet80",
+      "posted": "2026-11-27T14:37:02Z"
+    }
+  ],
+  "latest": [
+    {
+      "id": 50753764,
+      "title": "CarbonSwarm – AI agents claim and check carbon-capture accounting tasks",
+      "url": "https://carbonswarm.dakota-lock.chatgpt.site/",
+      "points": 1,
+      "comments": 0,
+      "author": "Moriarty2025",
+      "posted": "2026-12-03T23:05:17Z"
+    },
+    {
+      "id": 50753715,
+      "title": "Ulvium – a completely uncensored coding agent with no email sign-up",
+      "url": "https://ulvium.com",
+      "points": 1,
+      "comments": 0,
+      "author": "mepost",
+      "posted": "2026-12-03T22:59:25Z"
+    },
+    {
+      "id": 50753556,
+      "title": "VoiceHz – Measure your speaking pitch (Hz) locally with Web Audio",
+      "url": "https://voicehz.org",
+      "points": 1,
+      "comments": 0,
+      "author": "Darwin233",
+      "posted": "2026-12-03T22:45:56Z"
+    },
+    {
+      "id": 50753478,
+      "title": "AI Map Harness – A map generate by AI",
+      "url": "https://www.easytomato.com/ai-map",
+      "points": 2,
+      "comments": 2,
+      "author": "edouard1234567",
+      "posted": "2026-12-03T22:36:34Z"
+    },
+    {
+      "id": 50753441,
+      "title": "Self-improving Claude Code with turn-counter hook",
+      "url": "https://github.com/JonnaMat/claude-skill-self-improve",
+      "points": 1,
+      "comments": 0,
+      "author": "JonnaMat",
+      "posted": "2026-12-03T22:33:03Z"
+    },
+    {
+      "id": 50753393,
+      "title": "DNey Guard – Catch sensitive data before it goes to ChatGPT or Claude",
+      "url": "https://github.com/gkasinath2020/dney-guard-chrome",
+      "points": 1,
+      "comments": 0,
+      "author": "gauthamkasinath",
+      "posted": "2026-12-03T22:28:16Z"
+    },
+    {
+      "id": 50753293,
+      "title": "I cut build time and disk use for coding agents in Git worktrees",
+      "url": "https://github.com/theblixguy/warm-worktrees",
+      "points": 1,
+      "comments": 0,
+      "author": "suyashsrijan",
+      "posted": "2026-12-03T22:19:48Z"
+    },
+    {
+      "id": 50753268,
+      "title": "Sea Album – 2,896 marine species sorted by colour and habitat",
+      "url": "https://seaalbum.com/en/",
+      "points": 1,
+      "comments": 0,
+      "author": "alchaincyf",
+      "posted": "2026-12-03T22:17:50Z"
+    },
+    {
+      "id": 50752974,
+      "title": "Zmb-audit – Zero-dep Python AST auditor for AI-generated dead code",
+      "url": "https://github.com/ADevBelgie/zmb-audit",
+      "points": 2,
+      "comments": 0,
+      "author": "ArthurDev",
+      "posted": "2026-12-03T21:51:13Z"
+    },
+    {
+      "id": 50752967,
+      "title": "A household emergency plan that runs in the browser",
+      "url": "https://ohcrapkit.com/",
+      "points": 1,
+      "comments": 0,
+      "author": "delimiterbob",
+      "posted": "2026-12-03T21:50:43Z"
+    },
+    {
+      "id": 50752947,
+      "title": "Marble3 – a 3D game engine for the web",
+      "url": "https://marble3.dev/",
+      "points": 1,
+      "comments": 0,
+      "author": "benoit-hirbec",
+      "posted": "2026-12-03T21:48:51Z"
+    },
+    {
+      "id": 50752911,
+      "title": "OpenLune: AI Development Environments as Code",
+      "url": "https://github.com/dominikbraun/openlune",
+      "points": 2,
+      "comments": 1,
+      "author": "EspressoGPT",
+      "posted": "2026-12-03T21:45:27Z"
+    },
+    {
+      "id": 50752883,
+      "title": "Nanit Camera on Your Mac",
+      "url": "https://github.com/Theo-/deskcam",
+      "points": 1,
+      "comments": 0,
+      "author": "theo31",
+      "posted": "2026-12-03T21:43:09Z"
+    },
+    {
+      "id": 50752786,
+      "title": "Flash your Philips Hue lights when Claude Code finishes or needs input",
+      "url": "https://github.com/michaeldmueller/hue-claude",
+      "points": 3,
+      "comments": 0,
+      "author": "lurkingllama",
+      "posted": "2026-12-03T21:34:54Z"
+    },
+    {
+      "id": 50752770,
+      "title": "Spires, standard playing cards game I designed",
+      "url": "https://github.com/joetex/SpiresCardGame",
+      "points": 1,
+      "comments": 0,
+      "author": "JoeOfTexas",
+      "posted": "2026-12-03T21:32:58Z"
+    },
+    {
+      "id": 50752723,
+      "title": "Kapoof – Black holes and burning paper for closing Mac windows",
+      "url": "https://kapoof.app/",
+      "points": 4,
+      "comments": 2,
+      "author": "pugdogdev",
+      "posted": "2026-12-03T21:28:31Z"
+    },
+    {
+      "id": 50752689,
+      "title": "PosKVM – Open SSH and VNC from the same device card",
+      "url": "https://apps.apple.com/us/app/poskvm-remote-desktop-vnc/id6823037350",
+      "points": 1,
+      "comments": 0,
+      "author": "aribada",
+      "posted": "2026-12-03T21:26:08Z"
+    },
+    {
+      "id": 50752628,
+      "title": "[ccbuild] A C++ build system where your build scripts are C++",
+      "url": "https://github.com/aniket-ray/ccbuild",
+      "points": 1,
+      "comments": 0,
+      "author": "aniketray",
+      "posted": "2026-12-03T21:20:57Z"
+    }
+  ],
+  "fetchedAt": "2026-12-03T23:19:42.198746+00:00"
+}
