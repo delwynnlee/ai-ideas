@@ -198,3 +198,22 @@ test("Show HN uses its tag and time range, validates links, and distinguishes a 
   assert.equal(feed.stories[0].title, "Planning tool");
   assert.equal(feed.stories[0].url, null);
 });
+
+test("the latest feed has a first-class route", async (t) => {
+  await getFeed("latest", async (url) => {
+    assert.match(url.pathname, /search_by_date$/);
+    return Response.json({
+      hits: [
+        {
+          objectID: "984",
+          title: "Show HN: New launch",
+          created_at: new Date().toISOString(),
+        },
+      ],
+    });
+  });
+  const call = workspace(t);
+  const feed = await call("/api/feed/latest", "GET", null, null);
+  assert.equal(feed.status, 200);
+  assert.equal(feed.body.stories[0].title, "New launch");
+});

@@ -31,7 +31,9 @@ function useFeed(sort) {
       fetchedAt: snapshot.fetchedAt,
       stale: true,
     });
-    api("/api/feed?sort=" + sort, { signal: c.signal })
+    api(sort === "latest" ? "/api/feed/latest" : "/api/feed", {
+      signal: c.signal,
+    })
       .then((data) => {
         if (!c.signal.aborted) setFeed(data);
       })

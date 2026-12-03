@@ -41,6 +41,8 @@ export async function handleApi(request, env) {
       throw new Problem(413, "This batch is too large.");
     if (url.pathname === "/mcp" && method === "POST")
       return await mcp(request, env, owner);
+    if (url.pathname === "/api/feed/latest" && method === "GET")
+      return json(await getFeed("latest"));
     if (url.pathname === "/api/feed" && method === "GET")
       return json(await getFeed(url.searchParams.get("sort")));
     if (!owner)

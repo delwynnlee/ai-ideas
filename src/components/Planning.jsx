@@ -7,7 +7,6 @@ import {
   MessageCircle,
   Copy,
   Check,
-  Send,
   History,
   Save,
   RefreshCw,
