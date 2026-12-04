@@ -18,6 +18,7 @@ export const ideas = sqliteTable(
     sourceTitle: text("sourceTitle").notNull(),
     sourceUrl: text("sourceUrl").notNull(),
     sourceKey: text("sourceKey"),
+    archive: text("archive"),
     createdAt: text("createdAt").notNull(),
     updatedAt: text("updatedAt").notNull(),
     version: integer("version").notNull().default(1),

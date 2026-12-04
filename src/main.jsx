@@ -14,12 +14,12 @@ import { Workbench } from "./components/Workbench.jsx";
 import { FeedPage } from "./components/Feed.jsx";
 import { Studio, Detail } from "./components/Planning.jsx";
 import IdeaForm from "./components/IdeaForm.jsx";
-import ImportDialog from "./components/ImportDialog.jsx";
 import "./styles.css";
 
 function readRoute() {
-  const [page = "workbench", id, mode] = location.hash.slice(1).split("/");
-  return { page: page || "workbench", id, mode };
+  const [path, query = ""] = location.hash.slice(1).split("?");
+  const [page = "workbench", id, mode] = path.split("/");
+  return { page: page || "workbench", id, mode, query };
 }
 function App() {
   const [route, setRoute] = useState(readRoute),
@@ -54,10 +54,14 @@ function App() {
   }, []);
   useEffect(() => {
     reload();
+    let currentPage = readRoute().page;
     function change() {
-      setRoute(readRoute());
+      const next = readRoute();
+      const pageChanged = next.page !== currentPage;
+      currentPage = next.page;
+      setRoute(next);
       setModal(null);
-      window.scrollTo(0, 0);
+      if (pageChanged) window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", change);
     return () => {
@@ -69,7 +73,7 @@ function App() {
   useEffect(() => {
     document.title =
       {
-        workbench: "Idea workbench",
+        workbench: "Project archive",
         studio: "Plan studio",
         "show-hn": "Show HN",
         idea: "Project idea",
@@ -103,7 +107,7 @@ function App() {
           </a>
           <nav aria-label="Main navigation">
             {[
-              ["workbench", "Workbench", PanelsTopLeft],
+              ["workbench", "Archive", PanelsTopLeft],
               ["studio", "Plan studio", Sparkles],
               ["show-hn", "Show HN", Radio],
             ].map(([key, title, Icon]) => (
@@ -154,7 +158,7 @@ function App() {
             error={error}
             reload={reload}
             onNew={newIdea}
-            onImport={() => setModal({ type: "import" })}
+            queryString={route.query}
           />
         )}
         <Footer />
@@ -169,25 +173,6 @@ function App() {
             changed();
             location.hash = "idea/" + id;
             notify("Idea saved.");
-          }}
-        />
-      )}
-      {modal?.type === "import" && (
-        <ImportDialog
-          ideas={ideas}
-          onClose={() => setModal(null)}
-          onComplete={(count) => {
-            setModal(null);
-            changed();
-            location.hash = "workbench";
-            notify(
-              count
-                ? count +
-                    " " +
-                    (count === 1 ? "idea" : "ideas") +
-                    " added to your library."
-                : "These ideas are already in your library.",
-            );
           }}
         />
       )}

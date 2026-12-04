@@ -1,4 +1,4 @@
-export const stages = ["New", "Exploring", "Building", "On hold"];
+export const stages = ["New", "Exploring", "Building", "On hold", "Unassessed"];
 export const providers = ["ChatGPT", "Claude"];
 export const modes = {
   clarify: {
@@ -24,7 +24,7 @@ export const modes = {
   },
 };
 
-// The brief describes this repository's product. Imported conversations stay in the owner's database.
+// The starter describes this repository. Private ideas live in the owner's database.
 export const projectBrief = {
   id: "sparkfile-project-brief",
   title: "AI project idea workbench",
@@ -59,6 +59,9 @@ export function makePrompt(idea, history, mode, focus, useTools = false) {
       idea.stage +
       "\nBrief: " +
       idea.description,
+    idea.archive && "Archive collection: " + idea.archive.collection,
+    idea.archive?.progress &&
+      "Last reported progress: " + idea.archive.progress,
     idea.sourceType === "Show HN" &&
       "Inspiration: " + idea.sourceTitle + " " + idea.sourceUrl,
     transcript && "Previous rounds:\n" + transcript,

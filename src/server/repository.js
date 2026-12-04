@@ -33,7 +33,7 @@ export function checkId(id) {
 }
 
 const ideaFields =
-  "id, title, description, stage, sourceType, sourceTitle, sourceUrl, sourceKey, createdAt, updatedAt, version";
+  "id, title, description, stage, sourceType, sourceTitle, sourceUrl, sourceKey, createdAt, updatedAt, version, archive";
 const reviewFields = "id, ideaId, provider, mode, focus, body, createdAt";
 const types = [
   "Project brief",
@@ -81,6 +81,10 @@ function insert(db, owner, input) {
     );
 }
 
+function decodeIdea(row) {
+  return { ...row, archive: row.archive ? JSON.parse(row.archive) : null };
+}
+
 export async function listIdeas(db, owner) {
   await insert(db, owner, projectBrief).run();
   const result = await db
@@ -91,7 +95,7 @@ export async function listIdeas(db, owner) {
     )
     .bind(owner)
     .all();
-  return result.results;
+  return result.results.map(decodeIdea);
 }
 
 export async function saveIdeas(db, owner, items) {
@@ -122,7 +126,7 @@ export async function getIdea(db, owner, id) {
     )
     .bind(owner, id)
     .all();
-  return { idea, feedback: feedback.results };
+  return { idea: decodeIdea(idea), feedback: feedback.results };
 }
 
 export async function editIdea(db, owner, id, input) {

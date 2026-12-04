@@ -1,3 +1,4 @@
+import { provisionArchive } from "./archive-seed.js";
 import { getIdea, listIdeas, Problem, saveReview } from "./repository.js";
 
 const properties = {
@@ -76,6 +77,7 @@ export async function mcp(request, env, owner) {
     let result;
     switch (rpc.params?.name) {
       case "list_ideas":
+        await provisionArchive(env, owner);
         result = (await listIdeas(env.DB, owner)).map(
           ({ id, title, description, stage }) => ({
             id,

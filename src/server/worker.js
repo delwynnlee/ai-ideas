@@ -2,7 +2,7 @@ import { handleApi } from "./api.js";
 import assets from "sparkfile:assets";
 
 const policy =
-  "default-src 'self'; script-src 'self' blob:; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'";
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'";
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;

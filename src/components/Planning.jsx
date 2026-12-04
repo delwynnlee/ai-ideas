@@ -16,6 +16,7 @@ import {
   FolderOpen,
 } from "lucide-react";
 import { api } from "../client.js";
+import { archiveLink } from "../archive.js";
 import { modes, providers, makePrompt } from "../model.js";
 import { Alert, Busy, Source, Stage } from "./Shared.jsx";
 import { modeIcons } from "./Workbench.jsx";
@@ -115,13 +116,24 @@ export function Detail({ id, revision, onEdit }) {
   return (
     <div className="page-body">
       <div className="crumb">
-        <a href="#workbench">Workbench</a>
-        <ChevronRight size={14} /> Idea
+        <a href="#workbench">Archive</a>
+        <ChevronRight size={14} />
+        {idea.archive ? (
+          <a href={archiveLink({ view: "projects", area: idea.archive.area })}>
+            {idea.archive.area}
+          </a>
+        ) : (
+          <a href={archiveLink({ view: "notebook" })}>My notebook</a>
+        )}
       </div>
       <div className="detail-layout">
         <article className="detail-card">
           <div className="split">
-            <Stage value={idea.stage} />
+            {idea.archive && idea.stage === "Unassessed" ? (
+              <span className="entry-id">Archive #{idea.archive.number}</span>
+            ) : (
+              <Stage value={idea.stage} />
+            )}
             <button className="button light small" onClick={() => onEdit(idea)}>
               <Pencil size={14} /> Edit idea
             </button>
@@ -148,14 +160,35 @@ export function Detail({ id, revision, onEdit }) {
               Original discussion <ExternalLink size={13} />
             </a>
           )}
-          <div className="detail-date">
-            Captured{" "}
-            {new Date(idea.createdAt).toLocaleDateString(undefined, {
-              month: "long",
-              day: "numeric",
-              year: "numeric",
-            })}
-          </div>
+          {idea.archive?.progress && (
+            <section className="detail-progress">
+              <div className="eyebrow">LAST REPORTED PROGRESS</div>
+              <p>{idea.archive.progress}</p>
+            </section>
+          )}
+          {idea.archive ? (
+            <div className="detail-date">
+              Collection ·{" "}
+              <a
+                href={archiveLink({
+                  view: "projects",
+                  area: idea.archive.area,
+                  collection: idea.archive.collection,
+                })}
+              >
+                {idea.archive.collection}
+              </a>
+            </div>
+          ) : (
+            <div className="detail-date">
+              Captured{" "}
+              {new Date(idea.createdAt).toLocaleDateString(undefined, {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </div>
+          )}
         </article>
         <aside className="detail-side">
           <span className="purple-icon">
@@ -191,6 +224,27 @@ export function Detail({ id, revision, onEdit }) {
   );
 }
 
+function ProjectOptions({ ideas }) {
+  const groups = new Map();
+  for (const idea of ideas) {
+    const group = idea.archive?.collection || "My notebook";
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(idea);
+  }
+  return [...groups].map(([label, entries]) => (
+    <optgroup key={label} label={label}>
+      {entries
+        .slice()
+        .sort((a, b) => (a.archive?.number || 0) - (b.archive?.number || 0))
+        .map((i) => (
+          <option key={i.id} value={i.id}>
+            {i.archive ? "#" + i.archive.number + " · " : ""}
+            {i.title}
+          </option>
+        ))}
+    </optgroup>
+  ));
+}
 export function Studio({
   id,
   initialMode,
@@ -307,11 +361,7 @@ export function Studio({
                   location.hash = "studio/" + e.target.value + "/" + mode;
                 }}
               >
-                {ideas.map((i) => (
-                  <option key={i.id} value={i.id}>
-                    {i.title}
-                  </option>
-                ))}
+                <ProjectOptions ideas={ideas} />
               </select>
             </label>
             <fieldset>

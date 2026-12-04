@@ -1,6 +1,5 @@
 import React, { useEffect, useId, useRef } from "react";
 import {
-  Asterisk,
   Circle,
   CircleDashed,
   Hammer,
@@ -56,25 +55,6 @@ export function Source({ idea }) {
         ? "This conversation"
         : idea.sourceType}
     </span>
-  );
-}
-export function NoteArt({ type = "Notebook" }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={
-        "note-art " +
-        (type === "Show HN" ? "peach" : type === "Claude" ? "mint" : "")
-      }
-    >
-      <div className="paper back" />
-      <div className="paper front">
-        <i className="paper-holes" />
-        <Asterisk className="note-star" size={30} />
-        <i className="paper-line" />
-        <i className="paper-line shorter" />
-      </div>
-    </div>
   );
 }
 export function Modal({ title, kicker, children, onClose, wide = false }) {

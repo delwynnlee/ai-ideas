@@ -1,3 +1,5 @@
+import { splitCapture } from "../capture.js";
+import { provisionArchive } from "./archive-seed.js";
 import { makePrompt } from "../model.js";
 import {
   checkId,
@@ -49,16 +51,34 @@ export async function handleApi(request, env) {
       throw new Problem(401, "Sign in to access your private workspace.");
     const db = env.DB;
     if (!db) throw new Problem(503, "Workspace storage is unavailable.");
-    if (url.pathname === "/api/workspace" && method === "GET")
+    if (url.pathname === "/api/workspace" && method === "GET") {
+      await provisionArchive(env, owner);
       return json({
         ideas: await listIdeas(db, owner),
         claudeReady: Boolean(env.ANTHROPIC_API_KEY),
       });
-    if (url.pathname === "/api/ideas" && method === "POST")
-      return json(
-        await saveIdeas(db, owner, (await request.json()).ideas),
-        201,
-      );
+    }
+    if (url.pathname === "/api/ideas" && method === "POST") {
+      const input = await request.json();
+      // Preserve requests from previously open versions of the notebook.
+      if (Array.isArray(input.ideas))
+        return json(await saveIdeas(db, owner, input.ideas), 201);
+      if (
+        typeof input.text !== "string" ||
+        !input.text.trim() ||
+        input.text.length > 12000
+      )
+        throw new Problem(400, "Write an idea using up to 12,000 characters.");
+      const idea = {
+        ...splitCapture(input.text),
+        id: input.id,
+        stage: "New",
+        sourceType: input.sourceUrl ? "Show HN" : "Notebook",
+        sourceTitle: input.sourceTitle,
+        sourceUrl: input.sourceUrl,
+      };
+      return json(await saveIdeas(db, owner, [idea]), 201);
+    }
     const match = url.pathname.match(
       /^\/api\/ideas\/([\w-]+)(?:\/(feedback|analyse))?$/,
     );

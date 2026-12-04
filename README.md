@@ -1,6 +1,6 @@
 # Sparkfile
 
-A private workbench for AI project ideas. Capture an idea, import selected ideas from ChatGPT or Claude conversations, and browse Show HN projects alongside your notebook.
+A private workbench for AI project ideas. Browse a numbered project archive, capture an idea in a single text box, and find inspiration on Show HN.
 
 ## Run locally
 
@@ -11,11 +11,13 @@ npm ci
 npm run dev
 ```
 
-Open the loopback URL Vite prints. Local development uses a single notebook in the ignored `.local/sparkfile.sqlite`. Hosted notebooks are stored in D1 and scoped to the authenticated Sites user. The starter entry describes this repository's product. Personal imports and feedback live in the database.
+Open the loopback URL Vite prints. Local development uses a single notebook in the ignored `.local/sparkfile.sqlite`. Hosted notebooks are stored in D1 and scoped to the authenticated Sites user. The starter entry describes this repository's product. The personal archive, captured ideas and planning history live in the database.
 
-## Import conversations
+## Browse and capture
 
-Choose **Import chats** and select a ChatGPT or Claude export ZIP, one or more conversation JSON files, or pasted text. Prefix the speakers in pasted transcripts with `You:` and `Assistant:`. The browser reads user-authored messages, proposes likely projects using intent and AI terms, and lets you review other excerpts too. Review the selection and titles before saving. Only selected entries leave the browser. Re-importing the same excerpt is idempotent. The file and expanded JSON limit is 180 MB per archive. For larger archives, extract and select individual conversation files.
+The overview groups the private archive into portfolio areas. Projects can be searched by title, concept, or archive number and filtered by collection. Progress displays reported milestones. Themes links recurring ambitions to projects and related areas. Filtered and paginated views have shareable in-site locations subject to the same access controls.
+
+Use **New idea** to write in one box. A short first line becomes the title when notes follow. A prose paragraph gets a title derived from its opening, and the full text is preserved. New entries appear in **Notebook**. Editing an existing entry also lets you adjust its stage.
 
 ## Plan with ChatGPT or Claude
 
